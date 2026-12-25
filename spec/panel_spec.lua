@@ -363,4 +363,11 @@ describe("strings.json", function()
 			end
 		end
 	end)
+	it("has the same texts in every language", function()
+		local all_texts = require("json").read("src/" .. OWN .. "/strings.json")
+		for lang, texts in pairs(all_texts) do
+			for key in pairs(all_texts.en) do assert.is_truthy(texts[key], lang .. ": " .. key) end
+			for key in pairs(texts) do assert.is_truthy(all_texts.en[key], lang .. ": " .. key) end
+		end
+	end)
 end)
