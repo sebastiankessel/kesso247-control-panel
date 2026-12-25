@@ -2,7 +2,7 @@
 -- Platform Picker: groups, a line of help under each name, the values as buttons. A click applies at once;
 -- each mod keeps its own settings. A page that fails shows a message, and its mod gets its own icon back.
 --
--- What the game does with sizes and alignment (learned in Line Names): a layout ignores a size, a Component
+-- What the game does with sizes and alignment (learned in Line Name Studio): a layout ignores a size, a Component
 -- keeps it; an inline style has no gravity, so layouts carry classes (window.css.lua).
 local P = "kesso247_control_panel::/control_panel/gui/"
 local req = ug_require or require -- luacheck: ignore 113
