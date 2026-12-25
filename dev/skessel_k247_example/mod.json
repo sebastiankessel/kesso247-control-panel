@@ -1,0 +1,15 @@
+{
+    "dependencies": null,
+    "incompatibilities": null,
+    "modId": "skessel_k247_example",
+    "options": null,
+    "params": [],
+    "postRunScript": { "fileName": "" },
+    "preRunScript": { "fileName": "" },
+    "revision": 1,
+    "runScript": { "fileName": "" },
+    "severityAdd": "None",
+    "severityRemove": "None",
+    "cosmetic": true,
+    "visible": true
+}

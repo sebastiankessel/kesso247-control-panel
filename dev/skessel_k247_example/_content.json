@@ -1,0 +1,9 @@
+{
+    "archives": null,
+    "files": [
+        "k247_example/example.script.lua",
+        "k247_example/icon.res.lua",
+        "k247_example/k247_client.lua",
+        "k247_example/window.res.lua"
+    ]
+}

@@ -1,0 +1,14 @@
+{
+    "archives": null,
+    "files": [
+        "control_panel/gui/button.res.lua",
+        "control_panel/gui/button.script.lua",
+        "control_panel/gui/k247_toolbar@2x.tga",
+        "control_panel/gui/log.lua",
+        "control_panel/gui/pages.lua",
+        "control_panel/gui/settings.lua",
+        "control_panel/gui/text.lua",
+        "control_panel/gui/window.css.lua",
+        "control_panel/gui/window.lua"
+    ]
+}

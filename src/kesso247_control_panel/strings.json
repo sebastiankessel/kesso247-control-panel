@@ -1,0 +1,116 @@
+{
+    "en": {
+        "k247_on": "On",
+        "k247_off": "Off",
+        "k247_tab_settings": "Settings",
+        "k247_tab_help": "Help",
+        "k247_debug": "Debug log",
+        "k247_group_problem": "Reporting a problem",
+        "k247_about": "The settings of your Kesso247 mods.",
+        "k247_group_menu": "Top menu",
+        "k247_icons": "Icons that only open settings",
+        "k247_icons_help": "Hidden keeps the top menu short: those settings are in this window. Mods whose icon does more always show it.",
+        "k247_icons_show": "Shown",
+        "k247_icons_hide": "Hidden",
+        "k247_debug_help": "Writes every setting you change here to the game's log file (stdout.txt). You only need it to report a problem.",
+        "k247_update_mod": "Update this mod to change its settings here. Until then, use the mod's own icon or window.",
+        "k247_update_panel": "This mod needs a newer K247 Control Panel. Until you update it, use the mod's own icon or window.",
+        "k247_page_failed": "These settings can't be shown. Use the mod's own icon or window."
+    },
+    "de": {
+        "k247_on": "Ein",
+        "k247_off": "Aus",
+        "k247_tab_settings": "Einstellungen",
+        "k247_tab_help": "Hilfe",
+        "k247_debug": "Debug-Log",
+        "k247_group_problem": "Ein Problem melden"
+    },
+    "fr": {
+        "k247_on": "Activé",
+        "k247_off": "Désactivé",
+        "k247_tab_settings": "Réglages",
+        "k247_tab_help": "Aide",
+        "k247_debug": "Journal de débogage",
+        "k247_group_problem": "Signaler un problème"
+    },
+    "it": {
+        "k247_on": "Attivo",
+        "k247_off": "Disattivo",
+        "k247_tab_settings": "Impostazioni",
+        "k247_tab_help": "Aiuto",
+        "k247_debug": "Log di debug",
+        "k247_group_problem": "Segnalare un problema"
+    },
+    "es": {
+        "k247_on": "Activado",
+        "k247_off": "Desactivado",
+        "k247_tab_settings": "Ajustes",
+        "k247_tab_help": "Ayuda",
+        "k247_debug": "Registro de depuración",
+        "k247_group_problem": "Informar de un problema"
+    },
+    "nl": {
+        "k247_on": "Aan",
+        "k247_off": "Uit",
+        "k247_tab_settings": "Instellingen",
+        "k247_tab_help": "Hulp",
+        "k247_debug": "Debuglog",
+        "k247_group_problem": "Een probleem melden"
+    },
+    "ja": {
+        "k247_on": "オン",
+        "k247_off": "オフ",
+        "k247_tab_settings": "設定",
+        "k247_tab_help": "ヘルプ",
+        "k247_debug": "デバッグログ",
+        "k247_group_problem": "問題の報告"
+    },
+    "ko": {
+        "k247_on": "켜짐",
+        "k247_off": "꺼짐",
+        "k247_tab_settings": "설정",
+        "k247_tab_help": "도움말",
+        "k247_debug": "디버그 로그",
+        "k247_group_problem": "문제 신고"
+    },
+    "pl": {
+        "k247_on": "Wł.",
+        "k247_off": "Wył.",
+        "k247_tab_settings": "Ustawienia",
+        "k247_tab_help": "Pomoc",
+        "k247_debug": "Dziennik debugowania",
+        "k247_group_problem": "Zgłaszanie problemu"
+    },
+    "pt_BR": {
+        "k247_on": "Ligado",
+        "k247_off": "Desligado",
+        "k247_tab_settings": "Configurações",
+        "k247_tab_help": "Ajuda",
+        "k247_debug": "Log de depuração",
+        "k247_group_problem": "Relatar um problema"
+    },
+    "ru": {
+        "k247_on": "Вкл.",
+        "k247_off": "Выкл.",
+        "k247_tab_settings": "Настройки",
+        "k247_tab_help": "Справка",
+        "k247_debug": "Журнал отладки",
+        "k247_group_problem": "Сообщить о проблеме"
+    },
+    "zh_CN": {
+        "k247_on": "开",
+        "k247_off": "关",
+        "k247_tab_settings": "设置",
+        "k247_tab_help": "帮助",
+        "k247_debug": "调试日志",
+        "k247_group_problem": "报告问题"
+    },
+    "zh_TW": {
+        "k247_on": "開",
+        "k247_off": "關",
+        "k247_tab_settings": "設定",
+        "k247_tab_help": "說明",
+        "k247_debug": "除錯記錄",
+        "k247_group_problem": "回報問題"
+    }
+}
