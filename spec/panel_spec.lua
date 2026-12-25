@@ -176,6 +176,41 @@ describe("the window", function()
 		assert.is_true(shows(content.render({}), "k247_page_failed"))
 		assert.is_false(client.hidden()) -- its icon comes back
 	end)
+	it("shows a message for a page with a wrong text or a wrong help, and the others go on", function()
+		for _i, extra in ipairs({
+			{ help = function() return { groups = { { name = "Clicks" } } } end },
+			{ help = function() return { groups = { { name = "Clicks", rows = { { text = "No label" } } } } } end },
+			{ intro = function() return 5 end },
+			{ groups = function() return { { name = "G", settings = { { name = "S", help = "H", get = function() end,
+				options = { { value = 1, label = 1 } } } } } } end },
+			{ groups = {} },
+		}) do
+			setup()
+			local client = require("shared/k247_client.lua")
+			client.register(page("bad", "Bad", extra))
+			start_panel()
+			local content, node = open_content()
+			assert.is_true(shows(node, "k247_icons_help"))
+			assert.is_false(client.hidden())
+			find_button(node, "Bad").onClick()
+			assert.is_true(shows(content.render({}), "k247_page_failed"))
+		end
+	end)
+	it("takes a page back that works again", function()
+		setup()
+		local client = require("shared/k247_client.lua")
+		local bad, p = true, page("m", "Mod")
+		local groups = p.groups
+		p.groups = function() return bad and error("not yet") or groups() end
+		client.register(p)
+		start_panel()
+		local content = open_content()
+		assert.is_false(client.hidden())
+		bad = false
+		content.render({})
+		assert.is_true(client.hidden())
+		assert.is_true(client.open())
+	end)
 	it("shows why a mod's settings can't be changed, and switches nothing", function()
 		setup()
 		require("shared/k247_client.lua").register(page("m", "Mod", { problem = function() return "Not now" end }))

@@ -77,21 +77,45 @@ local function pick_button(label, on, width, pick)
 	}
 end
 
---- Reads what a page shows now: { page, groups, intro, problem, help }. A page that fails gets a message instead.
+local function check(value, what)
+	assert(type(value) == "string", what .. " is not a text")
+end
+
+--- Reads what a page shows now: { page, groups, intro, problem, help }. Every text is checked here, so a mod's bad
+-- page gets a message and can't break the window for the others.
 local function read(page)
 	local ok, result = pcall(function()
 		local r = { page = page, groups = page.groups(), intro = page.intro and page.intro(),
 			problem = page.problem and page.problem(), help = page.help and page.help() }
+		if r.intro then check(r.intro, "intro") end
+		if r.problem then check(r.problem, "problem") end
 		for _i, group in ipairs(r.groups) do
-			assert(type(group.name) == "string", "a group without a name")
+			check(group.name, "a group's name")
 			for _j, s in ipairs(group.settings) do
-				assert(type(s.name) == "string" and type(s.help) == "string" and #s.options > 0, "a setting without texts")
+				check(s.name, "a setting's name")
+				check(s.help, "the help of " .. s.name)
+				if s.description ~= nil then check(s.description, "the description of " .. s.name) end
+				assert(#s.options > 0, "no options: " .. s.name)
+				for _k, option in ipairs(s.options) do check(option.label, "an option of " .. s.name) end
 				s.now = s.get()
+			end
+		end
+		if r.help then
+			if r.help.intro then check(r.help.intro, "the help's intro") end
+			for _i, group in ipairs(r.help.groups) do
+				check(group.name, "a help group's name")
+				for _j, item in ipairs(group.rows) do
+					check(item.text, "a help text")
+					check(item.image or item.label, "a help row's label or image")
+				end
 			end
 		end
 		return r
 	end)
-	if ok then return result end
+	if ok then
+		page.failed = nil -- it may have failed before
+		return result
+	end
 	page.failed = true
 	log.once("the page of " .. tostring(page.modId) .. " failed: " .. tostring(result))
 	return { page = page, groups = {}, problem = _("k247_page_failed") }
@@ -111,7 +135,7 @@ local function measure(contents)
 			end
 		end
 		for _j, group in ipairs(content.help and content.help.groups or {}) do
-			for _k, item in ipairs(group.rows) do name = math.max(name, item.label and width_of(item.label) or 18) end
+			for _k, item in ipairs(group.rows) do name = math.max(name, item.image and 18 or width_of(item.label)) end
 		end
 	end
 	local row = label + LABEL_GAP + buttons
@@ -161,7 +185,7 @@ local function help_row(item, widths)
 			gap(widths.name - 18, 1),
 		})
 	else
-		first = text(item.label or "", WHITE, nil, widths.name)
+		first = text(item.label, WHITE, nil, widths.name)
 	end
 	return block({ 7, 8, 7, 12 }, horizontal({ first, gap(LABEL_GAP, 1),
 		text(wrap(item.text, widths.help), item.off and MUTED or WHITE, nil, widths.help) }), STRIP)

@@ -2,6 +2,7 @@
 local P = "kesso247_control_panel::/control_panel/gui/"
 local req = ug_require or require -- luacheck: ignore 113
 local react = req("::/gui/main/react.lua")
+local log = require(P .. "log.lua")
 local settings = require(P .. "settings.lua")
 
 local pages = {}
@@ -57,11 +58,16 @@ end
 function pages.list()
 	local rest, seen = {}, {}
 	for id, page in pairs(pages.hub().pages) do
-		if type(page) == "table" and type(page.name) == "string" and type(page.groups) == "function" then
-			seen[id] = true
-			if (tonumber(page.api) or 0) > pages.API then page = notice(id, page.name, "k247_update_panel") end
-			rest[#rest + 1] = page
+		seen[id] = true
+		if type(page) ~= "table" or type(page.name) ~= "string" or type(page.groups) ~= "function" then
+			if type(page) == "table" then page.failed = true end -- its mod shows its own icon again
+			log.once("the page of " .. tostring(id) .. " has no name or no groups function")
+			local name = type(page) == "table" and type(page.name) == "string" and page.name or KNOWN[id] or tostring(id)
+			page = notice(id, name, "k247_page_failed")
+		elseif (tonumber(page.api) or 0) > pages.API then
+			page = notice(id, page.name, "k247_update_panel")
 		end
+		rest[#rest + 1] = page
 	end
 	local ok, params = pcall(function() return api.engine.config.getModParams() end)
 	for id, name in pairs(KNOWN) do
