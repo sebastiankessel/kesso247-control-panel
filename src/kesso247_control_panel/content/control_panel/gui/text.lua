@@ -1,4 +1,4 @@
---- Text widths and line breaks, as in Easy Platform Choices (the game's TextViews don't wrap).
+--- Text widths and line breaks, as in Platform Picker (the game's TextViews don't wrap).
 local text = {}
 
 -- About how wide a text is, on the safe side (the game can't be asked, and its Lua has no utf8 library): by

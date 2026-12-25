@@ -11,9 +11,9 @@ pages.API = 1 -- the newest page version this panel can show (shared/k247_client
 
 -- mods with settings: when one is installed without handing over a page, it is too old
 local KNOWN = {
-	kesso247_easy_platform_choices = "Easy Platform Choices",
-	kesso247_line_manager_stats = "Line Manager Stats",
-	kesso247_line_name_studio = "Line Name Studio",
+	kesso247_easy_platform_choices = "Platform Picker",
+	kesso247_line_manager_stats = "Line Insights",
+	kesso247_line_name_studio = "Line Names",
 }
 
 --- The table all Kesso247 mods share (shared/k247_client.lua).
