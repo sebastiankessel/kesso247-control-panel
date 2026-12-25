@@ -3,7 +3,7 @@
 A Transport Fever 3 mod by Kesso247: one icon in the top menu opens the settings of every Kesso247
 mod you have installed. Without it, each mod works on its own, as before.
 
-Status: version 1.0. Revision 1 was uploaded to mod.io on 2026-12-25 and is private there for now.
+Status: version 1.0, on [mod.io](https://mod.io/g/transportfever3/m/k247-control-panel-10) since 2026-12-25.
 
 ## Layout
 
