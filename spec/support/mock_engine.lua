@@ -3,12 +3,17 @@ local mock = {}
 
 --- An empty game: no mod params, nothing in the save.
 function mock.reset()
-	local state = { params = {}, save = {}, save_error = false }
+	local state = { params = {}, save = {}, save_error = false, font = 0 }
 	mock.state = state
 	LOG = {}
 	debugPrint = function(s) LOG[#LOG + 1] = tostring(s) end -- luacheck: ignore 121
 	api = { -- luacheck: ignore 121
-		type = { Vec4f = { new = function(...) return { ... } end } },
+		type = { Vec4f = { new = function(...) return { ... } end },
+			enum = { FontScaleClass = { Small = 0, Medium = 1, Large = 2 } } },
+		util = { getFontScaleClass = function()
+			if state.font == nil then error("no text size") end
+			return state.font
+		end },
 		engine = { config = { getModParams = function()
 			if state.params == false then error("getModParams not available") end
 			return state.params

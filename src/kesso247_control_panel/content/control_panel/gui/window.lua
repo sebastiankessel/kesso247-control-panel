@@ -26,23 +26,23 @@ local WHITE, MUTED, AMBER = { 1, 1, 1, 1 }, { 0.655, 0.69, 0.722, 1 }, { 0.941, 
 local STRIP = { 0.157, 0.188, 0.216, 1 } -- a row's background
 local BUTTON_EXTRA = 16 -- a button is this much wider than the width it is given (measured in the game)
 local BUTTON_GAP, LABEL_GAP = 4, 24
+-- the least; they grow only when a text needs it (measure), so the window stays small on a small screen at any text size
 local MIN_BUTTONS = 3 * 116 + 2 * BUTTON_GAP -- a row's buttons together
 local MIN_LABEL = 440 -- room for the help under a setting's name
 local ROW_PADDING = 20 -- left and right of a row
 local MIN_LIST = 190
 local SCROLL_BAR = 24
 local HEIGHT = 540 -- of the page at the right, which scrolls
-local SMALL = 0.9 -- small text's width beside body text's, on the safe side
 
 local is_open, nonce, asked = false, 0, nil
 local Window
 
-local function text(value, color, tooltip, width, class)
+local function text(value, color, tooltip, width)
 	local style = { color = color }
 	if width then style.size, style.maxSize = { width, -1 }, { width, -1 } end
 	return builtin.TextView{
 		text = value,
-		meta = { class = class or "font-scale-body", styleSheet = styleutil.makeStyle(style), tooltip = tooltip },
+		meta = { class = "font-scale-body", styleSheet = styleutil.makeStyle(style), tooltip = tooltip },
 	}
 end
 
@@ -149,7 +149,7 @@ local function setting_row(page, setting, widths, enabled, changed)
 	local children = {
 		vertical({
 			text(setting.name, WHITE, tooltip, widths.label),
-			text(wrap(setting.help, widths.label / SMALL), MUTED, tooltip, widths.label, "font-scale-small"),
+			text(wrap(setting.help, widths.label), MUTED, tooltip, widths.label),
 		}),
 		gap(LABEL_GAP, 1),
 	}
