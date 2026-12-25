@@ -16,6 +16,7 @@ spec/                         specs (npm test)
 tools/deploy.sh               copy a mod folder into the staging area (--remove takes it out)
 tools/sync_client.sh          copy the shared file into the other mods (--check compares only)
 tools/link_panel.py           link the other mods to this one on mod.io, once it has a page
+tools/mod_images.py           build the mod.io images from assets/screenshots/
 tools/art/make_icon.py        draws the toolbar icon
 ```
 
