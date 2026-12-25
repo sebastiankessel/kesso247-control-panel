@@ -9,7 +9,8 @@ for to in \
 	"$root/dev/skessel_k247_example/content/k247_example" \
 	"$root/../easy-platform-choices/src/kesso247_easy_platform_choices/content/easy_platform_choices/gui" \
 	"$root/../line-manager-expanded/src/kesso247_line_manager_stats/content/line_manager_stats/gui" \
-	"$root/../line-name-studio/src/kesso247_line_name_studio/content/line_name_studio"
+	"$root/../line-name-studio/src/kesso247_line_name_studio/content/line_name_studio" \
+	"$root/../warehouse-transfer/src/kesso247_warehouse_transfer/content/warehouse_transfer"
 do
 	[ -d "$to" ] || { echo "skipped, not here: $to"; continue; }
 	if [ "${1:-}" = "--check" ]; then
