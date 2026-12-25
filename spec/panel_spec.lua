@@ -302,6 +302,8 @@ describe("text widths", function()
 				end
 			end
 			assert.is_true(checked >= 4)
+			local area = all(node, "ScrollArea")[1].meta.styleSheet.size[1]
+			assert.is_true(area + 16 + 260 + 32 <= 1280, "too wide: " .. area) -- a small screen (1280 x 800)
 		end
 	end)
 end)
