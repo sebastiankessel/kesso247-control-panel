@@ -21,3 +21,8 @@ With the 2.0 branches of the other mods staged:
 - [ ] Line Names, Settings tab: the icon at the top opens the Control Panel on its page.
 - [ ] The two Line Manager switches of Line Names change the names in an open Line Manager at once.
 - [ ] Without K247 Control Panel, all four mods work as before, with their own icons.
+
+## Revision 3: Warehouse Transfer
+
+- [ ] With Warehouse Transfer 2.0: its page has Transfer cost, and a change shows in its own Settings.
+- [ ] With Warehouse Transfer 1.2: its page says "Update this mod".

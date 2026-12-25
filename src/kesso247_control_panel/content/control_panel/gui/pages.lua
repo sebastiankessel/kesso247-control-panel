@@ -14,6 +14,7 @@ local KNOWN = {
 	kesso247_easy_platform_choices = "Platform Picker",
 	kesso247_line_manager_stats = "Line Insights",
 	kesso247_line_name_studio = "Line Names",
+	kesso247_warehouse_transfer = "Warehouse Transfer",
 }
 
 --- The table all Kesso247 mods share (shared/k247_client.lua).
