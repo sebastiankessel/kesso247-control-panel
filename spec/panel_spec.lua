@@ -252,6 +252,60 @@ describe("the window", function()
 	end)
 end)
 
+describe("text widths", function()
+	-- seen cut off in the game at "moved." (Seb, 2026-12-25)
+	local COST = "The price of each unit you move. You pay when the goods have moved."
+	local COST_WIDTH = 31.355 -- in Lato, for each unit of the font size (from the font file)
+
+	it("breaks a help text that does not fit under a setting's name", function()
+		setup()
+		local wrap = load_mod("text").wrap
+		assert.is_true(load_mod("text").width_of(COST) >= COST_WIDTH * 14)
+		assert.are.equal("The price of each unit you move. You pay when the goods have\nmoved.", wrap(COST, 440))
+	end)
+
+	it("follows the game's text size, and takes the smallest when the game can't say", function()
+		setup()
+		local text = load_mod("text")
+		local small = text.width_of(COST)
+		mock.state.font = 1
+		assert.are.equal(17, text.font_size())
+		assert.is_true(text.width_of(COST) > small * 1.2)
+		mock.state.font = 2
+		assert.are.equal(19, text.font_size())
+		mock.state.font = nil
+		assert.are.equal(14, text.font_size())
+	end)
+
+	it("never draws a line wider than its box, at any text size", function()
+		for font = 0, 2 do
+			setup({ [OWN] = {}, [EPC] = {} })
+			mock.state.font = font
+			local p = page(EPC, "Platform Picker")
+			local groups = p.groups()
+			groups[1].settings[1].help = COST .. " " .. COST
+			p.groups = function() return groups end
+			local client = require("shared/k247_client.lua")
+			client.register(p)
+			start_panel()
+			assert.is_true(client.open())
+			local _c, node = open_content()
+			assert.is_true(shows(node, COST))
+			local text, checked = load_mod("text"), 0
+			for _i, view in ipairs(all(node, "TextView")) do
+				local size = view.meta and view.meta.styleSheet and view.meta.styleSheet.size
+				if size and view.text ~= "" then
+					for line in view.text:gmatch("[^\n]+") do
+						assert.is_true(text.width_of(line) <= size[1], line)
+						checked = checked + 1
+					end
+				end
+			end
+			assert.is_true(checked >= 4)
+		end
+	end)
+end)
+
 describe("an icon that only opens settings", function()
 	local function icon(client)
 		fake.react.RegisterRecipe("Icon", function() return client.useHidden() end)
