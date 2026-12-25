@@ -14,6 +14,7 @@ dev/skessel_k247_example/     made-up settings pages for trying the window in th
 docs/testing.md               the in-game checklist
 spec/                         specs (npm test)
 tools/deploy.sh               copy a mod folder into the staging area (--remove takes it out)
+tools/sync_client.sh          copy the shared file into the other mods (--check compares only)
 tools/art/make_icon.py        draws the toolbar icon
 ```
 

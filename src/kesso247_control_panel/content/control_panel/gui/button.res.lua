@@ -4,7 +4,7 @@ function data()
 		type = "react-plugin ::MainModButtonAreaExtension",
 		data = {
 			filePath = "kesso247_control_panel::/control_panel/gui/button.script@ModButton",
-			order = 35,
+			order = 34,
 		},
 	}
 end
