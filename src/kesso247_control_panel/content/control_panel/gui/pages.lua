@@ -13,7 +13,7 @@ pages.API = 1 -- the newest page version this panel can show (shared/k247_client
 local KNOWN = {
 	kesso247_easy_platform_choices = "Platform Picker",
 	kesso247_line_manager_stats = "Line Insights",
-	kesso247_line_name_studio = "Line Names",
+	kesso247_line_name_studio = "Line Name Studio",
 	kesso247_warehouse_transfer = "Warehouse Transfer",
 }
 
