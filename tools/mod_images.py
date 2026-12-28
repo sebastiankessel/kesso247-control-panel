@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Builds the mod.io images (1920 x 1080) in _metadata/ from assets/screenshots/window.png, the Control Panel open on
-the Platform Picker page (3272 x 1996, Seb, 2026-12-25): 0.png the cover, 1.png the same as first gallery image, 2.png
-and 3.png the feature cards. A new screenshot needs new crops. Dev only, not shipped. Needs Pillow and the
+"""Builds the mod.io images (1920 x 1080) in _metadata/ from two screenshots in assets/screenshots/:
+window.png, the Control Panel's own page with all the mods in the list (3090 x 1708, Seb, 2026-12-28), and
+platform-picker.png, the Platform Picker page (3272 x 1996, Seb, 2026-12-25). 0.png is the cover, 1.png the same as first
+gallery image, 2.png and 3.png the feature cards. A new screenshot needs new crops. Dev only, not shipped. Needs Pillow and the
 kesso247-brand folder (~/Development/kesso247-brand, or KESSO_BRAND).
 
 Usage: python3 tools/mod_images.py"""
@@ -18,18 +19,20 @@ sys.path.insert(0, str(BRAND / "title"))
 import make_title as mt  # noqa: E402
 
 H = 1080
-SHOT = Image.open(ROOT / "assets/screenshots/window.png").convert("RGB")
-CROP = {  # left, top, right, bottom in the screenshot's pixels
-    "window": (174, 204, 3080, 1930),
-    "list": (190, 330, 738, 770),
-    "clicks": (730, 526, 3010, 1108),
-    "choices": (730, 1130, 3010, 1642),
+SHOTS = {n: Image.open(ROOT / f"assets/screenshots/{n}.png").convert("RGB") for n in ("window", "platform-picker")}
+CROP = {  # screenshot, then left, top, right, bottom in its pixels
+    "window": ("window", (56, 62, 3004, 1674)),
+    "top": ("window", (56, 62, 3004, 760)),  # without the empty part below the settings
+    "list": ("window", (80, 180, 612, 730)),
+    "clicks": ("platform-picker", (730, 526, 3010, 1108)),
+    "choices": ("platform-picker", (730, 1130, 3010, 1642)),
 }
 BACKGROUND = mt.background()
 
 
 def card(bg, name, x, y, w, radius=14):
-    im = SHOT.crop(CROP[name])
+    shot, box = CROP[name]
+    im = SHOTS[shot].crop(box)
     im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
     shadow = Image.new("RGBA", (w + 60, im.height + 60), (0, 0, 0, 0))
     ImageDraw.Draw(shadow).rounded_rectangle((30, 36, w + 30, im.height + 36), radius, fill=(0, 0, 0, 110))
@@ -72,9 +75,9 @@ card(cover, "window", 860, 240, 1000)
 
 one = left(["All your mods", "in one list"], "The list shows the Kesso247 mods you have installed that have settings. Click one to open "
            "its page. Change a setting, and it takes effect at once.", 88, "K247 CONTROL PANEL")
-h = card(one, "window", 860, 70, 1000)
-h2 = card(one, "list", 1190, 70 + h + 40, 340)
-label(one, "Your mods", 1360, 70 + h + 40 + h2 + 8)
+h = card(one, "top", 860, 120, 1000)
+h2 = card(one, "list", 1120, 120 + h + 50, 480)
+label(one, "Your mods", 1360, 120 + h + 50 + h2 + 12)
 
 two = left(["Every setting", "explained"], "A short explanation is under each name, and hovering over a setting shows more. The "
            "chosen value is blue.", 88, "K247 CONTROL PANEL")
